@@ -88,6 +88,16 @@
   #
   ConfigurationMapLib|zornPkg/Library/ConfigurationMapLib/ConfigurationMapLib.inf
 
+  #
+  # UEFI Shell (firmware-volume Tools entry). The platform maps the rest.
+  #
+  ShellCommandLib|ShellPkg/Library/UefiShellCommandLib/UefiShellCommandLib.inf
+  ShellLib|ShellPkg/Library/UefiShellLib/UefiShellLib.inf
+  FileHandleLib|MdePkg/Library/UefiFileHandleLib/UefiFileHandleLib.inf
+  HandleParsingLib|ShellPkg/Library/UefiHandleParsingLib/UefiHandleParsingLib.inf
+  SortLib|MdeModulePkg/Library/UefiSortLib/UefiSortLib.inf
+  UefiHiiServicesLib|MdeModulePkg/Library/UefiHiiServicesLib/UefiHiiServicesLib.inf
+
 [Components]
   #
   # SEC keeps ABL's FDT pointer and publishes the boot ramdisk HOB.
@@ -104,3 +114,10 @@
   UniXNUPkg/Driver/UniXNUDxe/UniXNUDxe.inf
   DarwinBootPkg/Driver/DarwinBoot.inf
   zornPkg/Drivers/ZornBootMemoryDxe/ZornBootMemoryDxe.inf
+
+  #
+  # UEFI Shell in FvMain and its UniXNU Tools entry. No file system needed:
+  # the entry loads the shell's PE32 section straight out of this volume.
+  #
+  ShellPkg/Application/Shell/Shell.inf
+  zornPkg/Drivers/ZornToolsShellDxe/ZornToolsShellDxe.inf

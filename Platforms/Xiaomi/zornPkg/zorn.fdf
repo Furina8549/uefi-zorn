@@ -103,7 +103,7 @@ READ_LOCK_STATUS   = TRUE
   # Device Tree
   #INF EmbeddedPkg/Drivers/DtPlatformDxe/DtPlatformDxe.inf
   #FILE FREEFORM = 25462CDA-221F-47DF-AC1D-259CFAA4E326 {
-  #  SECTION RAW = zornPkg/FdtBlob/lanai-oneplus-giulia.dtb
+  #  SECTION RAW = zornPkg/FdtBlob/lanoneplus-giulia.dtb
   #  SECTION UI = "DeviceTreeBlob"
   #}
 
@@ -111,6 +111,8 @@ READ_LOCK_STATUS   = TRUE
   INF UniXNUPkg/Application/UniXNU/UniXNU.inf
   INF UniXNUPkg/Driver/UniXNUDxe/UniXNUDxe.inf
   INF DarwinBootPkg/Driver/DarwinBoot.inf
+  INF ShellPkg/Application/Shell/Shell.inf
+  INF zornPkg/Drivers/ZornToolsShellDxe/ZornToolsShellDxe.inf
 
   !include QcomPkg/Extra.fdf.inc
 
