@@ -11,6 +11,20 @@
 
 `ZornBootMemoryDxe.efi`（DEBUG 35 328 B、RELEASE 17 920 B）已带 PE32+ 头、机器码 `0xaa64`；每次构建产出 54 个 AARCH64 模块。
 
+## BootShim 与 boot.img（仅固件，无 payload）
+
+用 `scripts/package-zorn-boot.py` 把 BootShim 与 FD 压成 Android boot header v4 镜像（gzip、无 ramdisk、无附加 DTB，仅供 `fastboot boot`）：
+
+| 目标 | boot.img 大小 | SHA-256 |
+| --- | --- | --- |
+| RELEASE | 1 159 168 B | `05a23f04e8aee7e765ceb6dd2720ff641a9f36e4e51e459f5dee071ba5cc0adc` |
+| DEBUG | 1 273 856 B | `e529e7d5e0a89eedd3f5ab4030eed915720c1e19de589047c23bc229f1a207e8` |
+| BootShim.bin（PAYLOAD_SIZE=0） | 4096 B | `67f87de6007aaac7ffb2ef87811d2bb40d41e0740627ecf5e726a62bced37993` |
+
+已核验：解压后为 `shim(4096) + FD(3145728) = 3149824` 字节，Android 头 `kernel_size`／`ramdisk_size=0`／header_version=4 与封装脚本断言一致。
+
+**这不是可直接进 UniXNU 菜单的镜像。** `make-zorn-payload.py` 需要预链接内核（约 120 MiB）和对应 ADT，二者只能在 macOS + Xcode 的 iOS 26 构建链产出，本机无法生成。因此当前 boot.img 里没有 `EFI/UniXNU/unixnu.toml` 的 ZORNESP FAT 负载，开机只会进固件本身，看不到启动菜单；`--pre-dxe-watchdog` 也因此用不了（它要求 ZORNESP 引导扇区标记）。
+
 ## 构建环境
 
 - 主机：Linux x86_64，2 核，无 root，无 macOS
@@ -47,8 +61,8 @@
 
 ## 尚未产出
 
-- BootShim 目标文件（`BootShim/` 需要独立构建步骤，本次未做）
-- 启动菜单 payload 打包与 boot.img 封装（`scripts/make-zorn-payload.py`，本次未做）
+- 带 ZORNESP FAT 负载（内核 + ADT + 菜单）的完整 boot.img —— 需 macOS 构建链
+- 板上写入/回滚流程（不属于构建）
 
 ## 复现命令
 
@@ -65,4 +79,7 @@ sh uefi-zorn/scripts/stage-into-mu.sh Mu-Silicium
 
 # 3. 构建（UniXNU 工作区）
 ./unixnu build firmware --target RELEASE --uefi ../../Mu-Silicium --clang-bin /home/user/edk2bin
+
+# 4. 封装（无 payload 的 fastboot boot 镜像）
+python3 scripts/package-zorn-boot.py --fd .../SILICIUM_UEFI.fd -o zorn-RELEASE-boot.img
 ```
