@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Apply the zorn menu defaults (no countdown, Tools entry preselected) to a
+"""Apply the zorn menu defaults (10 s countdown, Tools entry preselected) to a
 UniXNU checkout.
 
 The built-in menu is compiled from UniXNUPkg/Library/UniXNULib, so an FD built
@@ -15,9 +15,9 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-PATCH = ROOT / "uefi-zorn/patches/unixnu/0001-builtin-menu-no-countdown-default-tools.patch"
+PATCH = ROOT / "uefi-zorn/patches/unixnu/0001-builtin-menu-ten-second-countdown-default-tools.patch"
 MARKS = {
-    'package/UniXNUPkg/Library/UniXNULib/Config.c': ['"timeout = -1\\n"', '"default = \\"tools\\"\\n"'],
+    'package/UniXNUPkg/Library/UniXNULib/Config.c': ['"rotate = 0\\n"', '"default = \\"tools\\"\\n"'],
     'package/UniXNUPkg/Library/UniXNULib/Menu.c': ['fallback_timeout = 0 turns the automatic boot off'],
 }
 
