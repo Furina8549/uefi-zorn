@@ -34,7 +34,11 @@ index ed39c6b..1da648c 100644
      UnicodeSPrint (Label, sizeof (Label), L"built-in configuration");
      UniXNULog ("config: none found, using built-in configuration");
    }
-@@ -110,15 +112,17 @@ UniXNUMenuRun (
+diff --git a/package/UniXNUPkg/Library/UniXNULib/Menu.c b/package/UniXNUPkg/Library/UniXNULib/Menu.c
+index e3e4619..60b1007 100644
+--- a/package/UniXNUPkg/Library/UniXNULib/Menu.c
++++ b/package/UniXNUPkg/Library/UniXNULib/Menu.c
+@@ -111,18 +111,20 @@ UniXNUMenuRun (
    Selected = Config->DefaultIndex;
    HasInput = (CountInputDevices () > 0);
  
