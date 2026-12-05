@@ -1,11 +1,12 @@
 # RAM-boot menu. DarwinBoot loads the kernel/ADT/trust cache, without an
 # initrd. OS uses readonly md0; original IOKit/APFS publish SystemOS volumes.
-# The countdown is 5 seconds.
+# No countdown: the menu waits for a key. fallback_timeout = 0 keeps that true
+# even on a machine without an input device.
 version = 1
 
 [boot]
-timeout = 5
-fallback_timeout = 5
+timeout = -1
+fallback_timeout = 0
 default = "xnu"
 
 [ui]
